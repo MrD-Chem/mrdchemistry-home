@@ -11,7 +11,7 @@
 */
 (function () {
   'use strict';
-  var FIXED_CODE = '0001';
+  var FIXED_CODE = '';
   var SECRET = 'professor-mole-ionic-2026';
   var TEACHER_PIN = '0019';
   var WINDOW_MS = 30 * 60 * 1000;
