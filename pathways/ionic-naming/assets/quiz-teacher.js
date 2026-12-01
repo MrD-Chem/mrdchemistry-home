@@ -13,6 +13,11 @@
     var now = Date.now();
     var info = window.MRDQuizCode.current(quizId, now);
     document.getElementById('code').textContent = info.code;
+    if (window.MRDQuizCode.fixed) {
+      document.getElementById('code-window').textContent = 'This code doesn’t change. To make it rotate every 30 minutes again, set FIXED_CODE to \'\' in quiz-code.js.';
+      document.querySelectorAll('[data-rotating]').forEach(function (node) { node.hidden = true; });
+      return;
+    }
     document.getElementById('code-window').textContent = 'Good from ' + timeText(info.start) + ' to ' + timeText(info.end);
     var left = Math.max(0, Math.ceil((info.end.getTime() - now) / 1000));
     document.getElementById('code-countdown').textContent = 'Changes in ' + Math.floor(left / 60) + ' min ' + String(left % 60).padStart(2, '0') + ' s';

@@ -14,8 +14,8 @@
   <link rel="stylesheet" href="../../../../assets/pathways.css?v=20261123">
   <link rel="stylesheet" href="../../../assets/ionic.css?v=20261123">
   <link rel="stylesheet" href="../../../assets/ionic-quiz.css?v=20261201">
-  <script src="../../../assets/quiz-code.js?v=20261201" defer></script>
-  <script src="../../../assets/quiz-teacher.js?v=20261201" defer></script>
+  <script src="../../../assets/quiz-code.js?v=20261201b" defer></script>
+  <script src="../../../assets/quiz-teacher.js?v=20261201b" defer></script>
 </head>
 <body class="pathways ionic has-site-bar" data-quiz="ionic-part1">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -48,9 +48,9 @@
         <h2 id="code-title">Current code</h2>
         <p class="teacher-code" id="code" aria-live="polite"></p>
         <p class="teacher-meta" id="code-window"></p>
-        <p class="muted" id="code-countdown"></p>
-        <p class="muted">The old code keeps working for 5 minutes after it changes, so students mid-typing aren’t locked out.</p>
-        <p class="teacher-next">Next code: <strong id="next-code"></strong> <span class="muted" id="next-window"></span></p>
+        <p class="muted" id="code-countdown" data-rotating></p>
+        <p class="muted" data-rotating>The old code keeps working for 5 minutes after it changes, so students mid-typing aren’t locked out.</p>
+        <p class="teacher-next" data-rotating>Next code: <strong id="next-code"></strong> <span class="muted" id="next-window"></span></p>
         <div class="quiz-actions"><button class="btn btn-ghost" type="button" id="hide-code">Hide code</button></div>
       </section>
     </div>

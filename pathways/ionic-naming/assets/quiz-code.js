@@ -1,6 +1,7 @@
 /*
   Rotating unlock code for the Ionic Naming quizzes.
-  The code changes every 30 minutes, on the hour and half hour (:00 and :30).
+  FIXED_CODE: when set (e.g. '0001'), students always type that code and it never changes.
+  Set it to '' to go back to a code that changes every 30 minutes (:00 and :30).
   The teacher page (formulas/quiz/teacher/) shows the current code.
 
   TEACHER: change SECRET to any phrase you like to get a brand-new code sequence.
@@ -10,6 +11,7 @@
 */
 (function () {
   'use strict';
+  var FIXED_CODE = '0001';
   var SECRET = 'professor-mole-ionic-2026';
   var TEACHER_PIN = '0019';
   var WINDOW_MS = 30 * 60 * 1000;
@@ -29,6 +31,7 @@
   }
   function windowIndex(time) { return Math.floor(time / WINDOW_MS); }
   function codeFor(quizId, index) {
+    if (FIXED_CODE) return FIXED_CODE;
     return String(hash(SECRET + '|' + quizId + '|' + index) % 10000).padStart(4, '0');
   }
   function windowStart(index) { return new Date(index * WINDOW_MS); }
@@ -49,5 +52,5 @@
   }
   function checkPin(typed) { return String(typed || '').trim() === TEACHER_PIN; }
 
-  window.MRDQuizCode = { current: current, check: check, checkPin: checkPin, windowStart: windowStart, windowEnd: windowEnd, WINDOW_MS: WINDOW_MS };
+  window.MRDQuizCode = { current: current, check: check, checkPin: checkPin, windowStart: windowStart, windowEnd: windowEnd, WINDOW_MS: WINDOW_MS, fixed: !!FIXED_CODE };
 }());

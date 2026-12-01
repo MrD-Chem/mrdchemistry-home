@@ -344,7 +344,7 @@
       lock.tries = (lock.tries || 0) + 1;
       if (lock.tries >= MAX_TRIES) { lock.tries = 0; lock.until = now + LOCK_MS; }
       save(LOCK_KEY, lock);
-      showError(gateError, lock.until > now ? 'Too many wrong codes. Wait a minute, then ask your teacher.' : 'That code didn’t work. Check with your teacher. (Codes change every 30 minutes.)');
+      showError(gateError, lock.until > now ? 'Too many wrong codes. Wait a minute, then ask your teacher.' : 'That code didn’t work. Check with your teacher.');
       codeInput.select();
       return;
     }
@@ -524,7 +524,7 @@
     metaRow(meta, 'Name', record.name);
     metaRow(meta, 'Date', new Date(record.finishedAt).toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }));
     metaRow(meta, 'Started – finished', timeText(record.startedAt) + ' – ' + timeText(record.finishedAt) + ' (' + durationText(record.finishedAt - record.startedAt) + ')');
-    if (window.MRDQuizCode) {
+    if (window.MRDQuizCode && !window.MRDQuizCode.fixed) {
       metaRow(meta, 'Code used', 'the ' + timeText(window.MRDQuizCode.windowStart(record.window).getTime()) + '–' + timeText(window.MRDQuizCode.windowEnd(record.window).getTime()) + ' code');
     }
     metaRow(meta, 'Attempt', '#' + record.attempt + ' on this device');
@@ -576,6 +576,8 @@
     nameInput.value = record && record.name ? record.name : nameInput.value;
     codeInput.focus();
   });
+
+  if (window.MRDQuizCode && window.MRDQuizCode.fixed) gateNote.textContent = 'Your teacher will give you the unlock code.';
 
   /* ---------- Start ---------- */
   if (record && record.finishedAt) renderResults(false);
