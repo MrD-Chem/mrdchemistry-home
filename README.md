@@ -64,3 +64,18 @@ Use relative image paths. Each game's tag is two spans,
 `<span>Subject</span><span>Topic</span>`; CSS (`.dot-list`) draws the “·” between
 them so it never dangles when the line wraps. Keep blurbs to one short sentence;
 they wrap naturally on small screens.
+
+## Ionic Naming Part I quiz
+
+Students take it at `pathways/ionic-naming/formulas/quiz/` (linked from the
+pathway page and the end of Part I). Three randomized questions, one point each:
+a vocabulary question, a write-the-formula question and a Rule #1 question.
+
+- **Unlock code:** open `pathways/ionic-naming/formulas/quiz/teacher/` and enter
+  the teacher PIN to see the current 4-digit code. It changes at :00 and :30;
+  the old code still works for 5 minutes after it changes.
+- **Change the PIN or code sequence:** edit `TEACHER_PIN` or `SECRET` at the top of
+  `pathways/ionic-naming/assets/quiz-code.js`.
+- **Edit the question pools:** `pathways/ionic-naming/assets/part1-quiz.js`
+  (`VOCAB` for question 1, `RULE1` for question 3).
+- Scores are not sent anywhere. Students show the results screen or save it as a PDF.

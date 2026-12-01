@@ -1,0 +1,46 @@
+/* Part I quiz + teacher code page. Layered on pathways.css and ionic.css. */
+.quiz-shell { max-width: 760px; }
+.gate-form { display: grid; gap: 4px; max-width: 420px; }
+.gate-form .btn { justify-self: start; margin-top: 12px; }
+.ws .code-input { max-width: 200px; font-size: 1.25rem; letter-spacing: .2em; font-variant-numeric: tabular-nums; }
+.q-points { color: var(--muted); font-weight: 600; }
+.q-topic { margin: 0 0 6px; font-size: .8125rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--yellow); }
+.quiz-question .ion sup, .review-prompt .ion sup, .choice .ion sup, .count-label .ion sup { font-size: .7em; margin-left: 1px; }
+.fx sub { font-size: .75em; }
+.ws .formula-input { max-width: 260px; font-size: 1.15rem; }
+.q-note { margin: 16px 0 0; font-size: .875rem; }
+.count-row { display: flex; flex-wrap: wrap; gap: 16px 24px; margin-top: 16px; }
+.count-box { display: grid; gap: 6px; }
+.count-label { font-weight: 600; }
+.ws .count-input { width: 96px; font-size: 1.25rem; text-align: center; }
+
+/* Results */
+.result-meta { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; margin: 0 0 20px; }
+.result-meta dt { color: var(--muted); }
+.result-meta dd { margin: 0; font-weight: 600; }
+.review-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.review-item { padding: 16px; border: 1px solid var(--bad); border-radius: var(--radius-sm); background: var(--bad-soft); }
+.review-item.is-right { border-color: var(--good); background: var(--good-soft); }
+.review-item p { margin: 0 0 8px; }
+.review-item p:last-child { margin-bottom: 0; }
+.review-head { font-size: .875rem; color: var(--muted); }
+.review-mark { font-weight: 800; color: var(--bad); }
+.is-right .review-mark { color: var(--good); }
+.review-prompt { font-weight: 600; }
+
+/* Teacher page */
+.teacher-code { font-size: clamp(4rem, 18vw, 8rem); font-weight: 800; letter-spacing: .12em; line-height: 1; color: var(--yellow); font-variant-numeric: tabular-nums; margin: 8px 0 12px; }
+.teacher-meta { margin: 0 0 6px; font-size: 1.1rem; }
+.teacher-next { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+.teacher-next strong { font-variant-numeric: tabular-nums; letter-spacing: .08em; }
+
+@media (max-width: 440px) {
+  .result-meta { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .result-meta dd { margin-bottom: 8px; }
+}
+@media print {
+  .review-item { background: none !important; border: 1px solid #999 !important; break-inside: avoid; }
+  .review-mark, .is-right .review-mark, .result-meta dt, .review-head { color: #000 !important; }
+  .score { color: #000 !important; }
+}
+.quiz-question:focus, #results-title:focus { outline: none; }

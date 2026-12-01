@@ -114,3 +114,5 @@
 @media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
   .pathways .panel, .pathways .card, .pathways .station-body { background: var(--bg-raised); border-color: var(--muted); }
 }
+.station .step-quiz { margin: 8px 0 0; font-size: .875rem; }
+.station .step-quiz a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
