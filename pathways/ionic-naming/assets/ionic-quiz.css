@@ -1,4 +1,4 @@
-/* Part I quiz + teacher code page. Layered on pathways.css and ionic.css. */
+/* Ionic Naming quizzes + teacher code page. Layered on pathways.css and ionic.css. */
 .quiz-shell { max-width: 760px; }
 .gate-form { display: grid; gap: 4px; max-width: 420px; }
 .gate-form .btn { justify-self: start; margin-top: 12px; }
@@ -8,6 +8,8 @@
 .quiz-question .ion sup, .review-prompt .ion sup, .choice .ion sup, .count-label .ion sup { font-size: .7em; margin-left: 1px; }
 .fx sub { font-size: .75em; }
 .ws .formula-input { max-width: 260px; font-size: 1.15rem; }
+.ws .name-input { max-width: 380px; font-size: 1.15rem; }
+.quiz-blue .q-topic { color: var(--blue); }
 .q-note { margin: 16px 0 0; font-size: .875rem; }
 .count-row { display: flex; flex-wrap: wrap; gap: 16px 24px; margin-top: 16px; }
 .count-box { display: grid; gap: 6px; }
@@ -33,6 +35,12 @@
 .teacher-meta { margin: 0 0 6px; font-size: 1.1rem; }
 .teacher-next { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
 .teacher-next strong { font-variant-numeric: tabular-nums; letter-spacing: .08em; }
+.teacher-codes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 8px 0 16px; }
+.teacher-card { padding: 16px; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.teacher-card h3 { margin: 0; font-size: 1rem; }
+.teacher-card .teacher-code { font-size: clamp(3.5rem, 14vw, 5.5rem); margin: 8px 0 4px; }
+.teacher-card.is-blue .teacher-code { color: var(--blue); }
+.teacher-card .teacher-next { margin-top: 12px; padding-top: 12px; }
 
 @media (max-width: 440px) {
   .result-meta { grid-template-columns: minmax(0, 1fr); gap: 2px; }

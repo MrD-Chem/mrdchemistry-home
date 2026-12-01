@@ -13,11 +13,11 @@
   <link rel="stylesheet" href="../../../../../assets/site-bar.css?v=20261115b">
   <link rel="stylesheet" href="../../../../assets/pathways.css?v=20261123">
   <link rel="stylesheet" href="../../../assets/ionic.css?v=20261123">
-  <link rel="stylesheet" href="../../../assets/ionic-quiz.css?v=20261201">
-  <script src="../../../assets/quiz-code.js?v=20261201c" defer></script>
-  <script src="../../../assets/quiz-teacher.js?v=20261201c" defer></script>
+  <link rel="stylesheet" href="../../../assets/ionic-quiz.css?v=20261201d">
+  <script src="../../../assets/quiz-code.js?v=20261201d" defer></script>
+  <script src="../../../assets/quiz-teacher.js?v=20261201d" defer></script>
 </head>
-<body class="pathways ionic has-site-bar" data-quiz="ionic-part1">
+<body class="pathways ionic has-site-bar">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-bar-wrap">
     <div class="wrap">
@@ -31,8 +31,8 @@
   </header>
   <main id="main" class="wrap">
     <section class="intro" aria-labelledby="title">
-      <p class="eyebrow">Teacher · Ionic Naming Part I Quiz</p>
-      <h1 id="title">Quiz unlock code</h1>
+      <p class="eyebrow">Teacher · Ionic Naming Quizzes</p>
+      <h1 id="title">Quiz unlock codes</h1>
     </section>
     <div class="ws quiz-shell">
       <section class="panel panel-pad" id="pin-panel" aria-labelledby="pin-title">
@@ -41,17 +41,27 @@
           <label class="field-label" for="pin">PIN</label>
           <input id="pin" class="code-input" type="password" inputmode="numeric" autocomplete="off">
           <p class="quiz-error" id="pin-error" role="alert" hidden></p>
-          <button class="btn btn-rose" type="submit">Show the code</button>
+          <button class="btn btn-rose" type="submit">Show the codes</button>
         </form>
       </section>
       <section class="panel panel-pad" id="code-panel" aria-labelledby="code-title" hidden>
-        <h2 id="code-title">Current code</h2>
-        <p class="teacher-code" id="code" aria-live="polite"></p>
+        <h2 id="code-title">Current codes</h2>
         <p class="teacher-meta" id="code-window"></p>
         <p class="muted" id="code-countdown" data-rotating></p>
-        <p class="muted" data-rotating>The old code keeps working for 5 minutes after it changes, so students mid-typing aren’t locked out.</p>
-        <p class="teacher-next" data-rotating>Next code: <strong id="next-code"></strong> <span class="muted" id="next-window"></span></p>
-        <div class="quiz-actions"><button class="btn btn-ghost" type="button" id="hide-code">Hide code</button></div>
+        <div class="teacher-codes">
+          <div class="teacher-card" data-quiz-card="ionic-part1">
+            <h3>Part I quiz · Writing Formulas</h3>
+            <p class="teacher-code" data-code aria-live="polite"></p>
+            <p class="teacher-next" data-rotating>Next: <strong data-next></strong></p>
+          </div>
+          <div class="teacher-card is-blue" data-quiz-card="ionic-part2">
+            <h3>Part II quiz · Naming Compounds</h3>
+            <p class="teacher-code" data-code aria-live="polite"></p>
+            <p class="teacher-next" data-rotating>Next: <strong data-next></strong></p>
+          </div>
+        </div>
+        <p class="muted" data-rotating>Each quiz has its own code. An old code keeps working for 5 minutes after it changes, so students mid-typing aren’t locked out.</p>
+        <div class="quiz-actions"><button class="btn btn-ghost" type="button" id="hide-code">Hide codes</button></div>
       </section>
     </div>
   </main>
