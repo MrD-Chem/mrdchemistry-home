@@ -65,23 +65,25 @@ Use relative image paths. Each game's tag is two spans,
 them so it never dangles when the line wraps. Keep blurbs to one short sentence;
 they wrap naturally on small screens.
 
-## Ionic Naming quizzes (Parts I and II)
+## Ionic Naming quizzes (Parts I–IV)
 
-Students take them at `pathways/ionic-naming/formulas/quiz/` (Part I) and
-`pathways/ionic-naming/naming/quiz/` (Part II), linked from the pathway page and
-the end of each part. Each has three randomized questions, one point each.
-Part I: vocabulary, write the formula, Rule #1. Part II: ion names / Rule #2
-concepts, name the compound, Rule #2.
+Students take them at `pathways/ionic-naming/<part>/quiz/` for `formulas`
+(Part I), `naming` (Part II), `polyatomics` (Part III) and `roman-numerals`
+(Part IV), linked from the pathway page and the end of each part. Each has three
+randomized questions, one point each: a concept question, a "name it" or
+"write it" question, and a question on that part's rule. Part IV's third
+question can also be a Rules 1–3 review.
 
-- **Unlock codes:** open `pathways/ionic-naming/formulas/quiz/teacher/` (or
-  `naming/quiz/teacher/`, same page) and enter the teacher PIN. It shows both
-  quizzes' current 4-digit codes; each quiz has its own code. Codes change at
+- **Unlock codes:** open `pathways/ionic-naming/formulas/quiz/teacher/` (the same
+  page is also at each part's `quiz/teacher/`) and enter the teacher PIN. It shows
+  all four quizzes' current 4-digit codes; each quiz has its own code. Codes change at
   :00 and :30; an old code still works for 5 minutes after it changes. To use
   one code that never changes instead, set `FIXED_CODE` (e.g. `'0001'`) in
-  `pathways/ionic-naming/assets/quiz-code.js` (it applies to both quizzes).
+  `pathways/ionic-naming/assets/quiz-code.js` (it applies to every quiz).
 - **Change the PIN or code sequence:** edit `TEACHER_PIN` or `SECRET` at the top of
   `pathways/ionic-naming/assets/quiz-code.js`.
 - **Edit the question pools:** `pathways/ionic-naming/assets/part1-quiz.js`
-  (`VOCAB` for question 1, `RULE1` for question 3) and `part2-quiz.js`
-  (`CONCEPTS` for question 1, `RULE2` for question 3).
+  (`VOCAB` for question 1, `RULE1` for question 3), and `part2-quiz.js`,
+  `part3-quiz.js`, `part4-quiz.js` (`CONCEPTS` for question 1, `RULE2`/`RULE3`/`RULE4`
+  for question 3).
 - Scores are not sent anywhere. Students show the results screen or save it as a PDF.

@@ -18,7 +18,7 @@
     });
     if (!info) return;
     if (window.MRDQuizCode.fixed) {
-      document.getElementById('code-window').textContent = 'These codes don’t change (both quizzes use the same one). To make them rotate every 30 minutes again, set FIXED_CODE to \'\' in quiz-code.js.';
+      document.getElementById('code-window').textContent = 'These codes don’t change (every quiz uses the same one). To make them rotate every 30 minutes again, set FIXED_CODE to \'\' in quiz-code.js.';
       document.querySelectorAll('[data-rotating]').forEach(function (node) { node.hidden = true; });
       return;
     }

@@ -10,6 +10,8 @@
 .ws .formula-input { max-width: 260px; font-size: 1.15rem; }
 .ws .name-input { max-width: 380px; font-size: 1.15rem; }
 .quiz-blue .q-topic { color: var(--blue); }
+.quiz-pink .q-topic { color: var(--pink-tile); }
+.quiz-violet .q-topic { color: var(--violet); }
 .q-note { margin: 16px 0 0; font-size: .875rem; }
 .count-row { display: flex; flex-wrap: wrap; gap: 16px 24px; margin-top: 16px; }
 .count-box { display: grid; gap: 6px; }
@@ -40,6 +42,8 @@
 .teacher-card h3 { margin: 0; font-size: 1rem; }
 .teacher-card .teacher-code { font-size: clamp(3.5rem, 14vw, 5.5rem); margin: 8px 0 4px; }
 .teacher-card.is-blue .teacher-code { color: var(--blue); }
+.teacher-card.is-pink .teacher-code { color: var(--pink-tile); }
+.teacher-card.is-violet .teacher-code { color: var(--violet); }
 .teacher-card .teacher-next { margin-top: 12px; padding-top: 12px; }
 
 @media (max-width: 440px) {
