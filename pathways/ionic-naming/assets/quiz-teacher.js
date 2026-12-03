@@ -15,6 +15,10 @@
       info = window.MRDQuizCode.current(card.getAttribute('data-quiz-card'), now);
       card.querySelector('[data-code]').textContent = info.code;
       card.querySelector('[data-next]').textContent = info.next;
+      var perm = window.MRDQuizCode.permanentFor ? window.MRDQuizCode.permanentFor(card.getAttribute('data-quiz-card')) : '';
+      var permRow = card.querySelector('[data-permanent-row]');
+      card.querySelector('[data-permanent]').textContent = perm;
+      permRow.hidden = !perm;
     });
     if (!info) return;
     if (window.MRDQuizCode.fixed) {

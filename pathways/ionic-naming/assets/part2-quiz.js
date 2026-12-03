@@ -365,6 +365,7 @@
     if (!name) { showError(gateError, 'Type your name first.'); nameInput.focus(); return; }
     if (!window.MRDQuizCode) { showError(gateError, 'The quiz didn’t load. Reload the page.'); return; }
     var windowIndex = window.MRDQuizCode.check(QUIZ_ID, codeInput.value, now);
+    var usedPermanent = window.MRDQuizCode.isPermanent ? window.MRDQuizCode.isPermanent(QUIZ_ID, codeInput.value) : false;
     if (windowIndex < 0) {
       lock.tries = (lock.tries || 0) + 1;
       if (lock.tries >= MAX_TRIES) { lock.tries = 0; lock.until = now + LOCK_MS; }
@@ -375,7 +376,7 @@
     }
     save(LOCK_KEY, { tries: 0, until: 0 });
     var attempt = record && record.attempt ? record.attempt + 1 : 1;
-    record = { v: 1, attempt: attempt, name: name, window: windowIndex, startedAt: now, finishedAt: 0, index: 0, questions: buildQuiz(), answers: [null, null, null] };
+    record = { v: 1, attempt: attempt, name: name, window: windowIndex, permanent: usedPermanent, startedAt: now, finishedAt: 0, index: 0, questions: buildQuiz(), answers: [null, null, null] };
     persist();
     codeInput.value = '';
     showError(gateError, '');
@@ -579,7 +580,9 @@
     metaRow(meta, 'Name', record.name);
     metaRow(meta, 'Date', new Date(record.finishedAt).toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }));
     metaRow(meta, 'Started – finished', timeText(record.startedAt) + ' – ' + timeText(record.finishedAt) + ' (' + durationText(record.finishedAt - record.startedAt) + ')');
-    if (window.MRDQuizCode && !window.MRDQuizCode.fixed) {
+    if (record.permanent) {
+      metaRow(meta, 'Code used', 'the permanent code');
+    } else if (window.MRDQuizCode && !window.MRDQuizCode.fixed) {
       metaRow(meta, 'Code used', 'the ' + timeText(window.MRDQuizCode.windowStart(record.window).getTime()) + '–' + timeText(window.MRDQuizCode.windowEnd(record.window).getTime()) + ' code');
     }
     metaRow(meta, 'Attempt', '#' + record.attempt + ' on this device');

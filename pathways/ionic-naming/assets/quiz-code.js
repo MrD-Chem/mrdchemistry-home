@@ -4,6 +4,10 @@
   Set it to '' to go back to a code that changes every 30 minutes (:00 and :30).
   The teacher page (formulas/quiz/teacher/) shows the current code.
 
+  PERMANENT_CODES: each quiz also has a 6-digit code that never changes and always
+  works, alongside the rotating one. Change a value to give that quiz a new
+  permanent code, or set it to '' to turn that quiz's permanent code off.
+
   TEACHER: change SECRET to any phrase you like to get a brand-new code sequence.
   Change TEACHER_PIN to change the PIN that opens the teacher page.
   Note: this is a static site, so a determined student who reads this file could
@@ -14,6 +18,12 @@
   var FIXED_CODE = '';
   var SECRET = 'professor-mole-ionic-2026';
   var TEACHER_PIN = '0019';
+  var PERMANENT_CODES = {
+    'ionic-part1': '907704',
+    'ionic-part2': '953114',
+    'ionic-part3': '647057',
+    'ionic-part4': '351773'
+  };
   var WINDOW_MS = 30 * 60 * 1000;
   var GRACE_MS = 5 * 60 * 1000; /* the old code still works for 5 minutes after it changes */
 
@@ -41,16 +51,20 @@
     var index = windowIndex(t);
     return { code: codeFor(quizId, index), index: index, start: windowStart(index), end: windowEnd(index), next: codeFor(quizId, index + 1) };
   }
-  /* Returns the window index the code belongs to, or -1 if it is not valid right now. */
+  function clean(typed) { return String(typed || '').replace(/\s+/g, ''); }
+  function permanentFor(quizId) { return PERMANENT_CODES[quizId] || ''; }
+  function isPermanent(quizId, typed) { var code = permanentFor(quizId); return !!code && clean(typed) === code; }
+  /* Returns the window index the code belongs to (the current one for a permanent code), or -1 if it is not valid right now. */
   function check(quizId, typed, now) {
     var t = now === undefined ? Date.now() : now;
-    var value = String(typed || '').replace(/\s+/g, '');
+    var value = clean(typed);
     var index = windowIndex(t);
+    if (isPermanent(quizId, value)) return index;
     if (value === codeFor(quizId, index)) return index;
     if (t - index * WINDOW_MS < GRACE_MS && value === codeFor(quizId, index - 1)) return index - 1;
     return -1;
   }
   function checkPin(typed) { return String(typed || '').trim() === TEACHER_PIN; }
 
-  window.MRDQuizCode = { current: current, check: check, checkPin: checkPin, windowStart: windowStart, windowEnd: windowEnd, WINDOW_MS: WINDOW_MS, fixed: !!FIXED_CODE };
+  window.MRDQuizCode = { current: current, check: check, checkPin: checkPin, isPermanent: isPermanent, permanentFor: permanentFor, windowStart: windowStart, windowEnd: windowEnd, WINDOW_MS: WINDOW_MS, fixed: !!FIXED_CODE };
 }());

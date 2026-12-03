@@ -13,9 +13,9 @@
   <link rel="stylesheet" href="../../../../../assets/site-bar.css?v=20261115b">
   <link rel="stylesheet" href="../../../../assets/pathways.css?v=20261123">
   <link rel="stylesheet" href="../../../assets/ionic.css?v=20261123">
-  <link rel="stylesheet" href="../../../assets/ionic-quiz.css?v=20261202">
-  <script src="../../../assets/quiz-code.js?v=20261202" defer></script>
-  <script src="../../../assets/quiz-teacher.js?v=20261202" defer></script>
+  <link rel="stylesheet" href="../../../assets/ionic-quiz.css?v=20261203">
+  <script src="../../../assets/quiz-code.js?v=20261203" defer></script>
+  <script src="../../../assets/quiz-teacher.js?v=20261203" defer></script>
 </head>
 <body class="pathways ionic has-site-bar">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -53,24 +53,29 @@
             <h3>Part I quiz · Writing Formulas</h3>
             <p class="teacher-code" data-code aria-live="polite"></p>
             <p class="teacher-next" data-rotating>Next: <strong data-next></strong></p>
+            <p class="teacher-perm" data-permanent-row>Permanent code: <strong data-permanent></strong> <span class="muted">(never changes)</span></p>
           </div>
           <div class="teacher-card is-blue" data-quiz-card="ionic-part2">
             <h3>Part II quiz · Naming Compounds</h3>
             <p class="teacher-code" data-code aria-live="polite"></p>
             <p class="teacher-next" data-rotating>Next: <strong data-next></strong></p>
+            <p class="teacher-perm" data-permanent-row>Permanent code: <strong data-permanent></strong> <span class="muted">(never changes)</span></p>
           </div>
           <div class="teacher-card is-pink" data-quiz-card="ionic-part3">
             <h3>Part III quiz · Polyatomic Ions</h3>
             <p class="teacher-code" data-code aria-live="polite"></p>
             <p class="teacher-next" data-rotating>Next: <strong data-next></strong></p>
+            <p class="teacher-perm" data-permanent-row>Permanent code: <strong data-permanent></strong> <span class="muted">(never changes)</span></p>
           </div>
           <div class="teacher-card is-violet" data-quiz-card="ionic-part4">
             <h3>Part IV quiz · Roman Numerals</h3>
             <p class="teacher-code" data-code aria-live="polite"></p>
             <p class="teacher-next" data-rotating>Next: <strong data-next></strong></p>
+            <p class="teacher-perm" data-permanent-row>Permanent code: <strong data-permanent></strong> <span class="muted">(never changes)</span></p>
           </div>
         </div>
         <p class="muted" data-rotating>Each quiz has its own code. An old code keeps working for 5 minutes after it changes, so students mid-typing aren’t locked out.</p>
+        <p class="muted">Each quiz’s permanent code always works too. Give it out when you don’t want to deal with the 30-minute code, and change it in quiz-code.js if it gets passed around.</p>
         <div class="quiz-actions"><button class="btn btn-ghost" type="button" id="hide-code">Hide codes</button></div>
       </section>
     </div>

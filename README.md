@@ -80,6 +80,10 @@ question can also be a Rules 1–3 review.
   :00 and :30; an old code still works for 5 minutes after it changes. To use
   one code that never changes instead, set `FIXED_CODE` (e.g. `'0001'`) in
   `pathways/ionic-naming/assets/quiz-code.js` (it applies to every quiz).
+- **Permanent codes:** each quiz also has a 6-digit code that never changes and
+  always works alongside the rotating one. They're listed on the teacher page and
+  set in `PERMANENT_CODES` in `quiz-code.js` (change one to retire it, or set it
+  to `''` to turn it off). Results show “the permanent code” when one was used.
 - **Change the PIN or code sequence:** edit `TEACHER_PIN` or `SECRET` at the top of
   `pathways/ionic-naming/assets/quiz-code.js`.
 - **Edit the question pools:** `pathways/ionic-naming/assets/part1-quiz.js`

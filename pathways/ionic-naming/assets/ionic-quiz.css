@@ -45,6 +45,8 @@
 .teacher-card.is-pink .teacher-code { color: var(--pink-tile); }
 .teacher-card.is-violet .teacher-code { color: var(--violet); }
 .teacher-card .teacher-next { margin-top: 12px; padding-top: 12px; }
+.teacher-perm { margin: 8px 0 0; }
+.teacher-perm strong { font-variant-numeric: tabular-nums; letter-spacing: .08em; font-size: 1.15rem; }
 
 @media (max-width: 440px) {
   .result-meta { grid-template-columns: minmax(0, 1fr); gap: 2px; }
